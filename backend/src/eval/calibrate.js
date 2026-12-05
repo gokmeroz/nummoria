@@ -6,6 +6,7 @@
 // npm run eval:calibrate -- --gate overall         -> gate = confidence.overall (all four fields; the old gate)
 // npm run eval:calibrate -- --fields date,amount  -> gate = min over just these fields
 // npm run eval:calibrate -- --agg min              -> doc gate = worst row, not mean row
+// npm run eval:calibrate -- --agg frac:0.02        -> escalate when > 2% of rows are below t
 //
 // Evidence for choosing the escalation gate, not a decision. Two tables:
 //
@@ -40,11 +41,14 @@ function parseArgs(argv) {
   }
   const j = argv.indexOf("--agg");
   const agg = j >= 0 ? argv[j + 1] : "avg";
-  if (!["avg", "min"].includes(agg)) throw new Error(`--agg: use avg or min, got "${agg}"`);
+  const fracK = agg.startsWith("frac:") ? Number(agg.slice(5)) : null;
+  if (!["avg", "min"].includes(agg) && !(fracK >= 0 && fracK < 1)) {
+    throw new Error(`--agg: use avg, min or frac:<k> with 0 <= k < 1, got "${agg}"`);
+  }
   const k = argv.indexOf("--gate");
   const gate = k >= 0 ? argv[k + 1] : "financial";
   if (!["financial", "overall"].includes(gate)) throw new Error(`--gate: use financial or overall, got "${gate}"`);
-  return { fields, agg, gate };
+  return { fields, agg, gate, fracK };
 }
 
 // The per-row value the gate averages. Default = the shipped behaviour
@@ -57,7 +61,7 @@ function gateValue(tx, fields, gate) {
 const pct = (x) => (Number.isFinite(x) ? `${(x * 100).toFixed(1)}%` : "   —");
 
 async function main() {
-  const { fields, agg, gate } = parseArgs(process.argv.slice(2));
+  const { fields, agg, gate, fracK } = parseArgs(process.argv.slice(2));
   const cases = loadExtractionDataset(GOLDEN_EXTRACTION_DIR).fixtures.filter((c) => c.format === "pdf-text");
 
   // field -> confidence value -> { n, correct }
@@ -93,6 +97,7 @@ async function main() {
         : agg === "min"
           ? Math.min(...extracted.map((t) => gateValue(t, fields, gate)))
           : extracted.reduce((s, t) => s + gateValue(t, fields, gate), 0) / extracted.length,
+      rowGates: extracted.map((t) => gateValue(t, fields, gate)),
       rows: extracted.length,
       recall: c.groundTruth.length ? rowsRight / c.groundTruth.length : 1,
       phantoms: falsePositives.length,
@@ -119,9 +124,12 @@ async function main() {
 
   console.log("\n=== 2. Threshold sweep: escalate a document when its doc gate < t ===");
   console.log("   t    escalated   recall(escalated)   recall(kept)   worst kept doc");
+  // frac:k has no t-independent doc gate: the share of rows below t depends on t.
+  const fracBelow = (d, t) => (d.rows ? d.rowGates.filter((v) => v < t).length / d.rows : 1);
+  const escalates = (d, t) => (fracK === null ? d.gate < t : fracBelow(d, t) > fracK);
   for (let t = 0.3; t <= 0.901; t += 0.05) {
-    const esc = docs.filter((d) => d.gate < t);
-    const kept = docs.filter((d) => d.gate >= t);
+    const esc = docs.filter((d) => escalates(d, t));
+    const kept = docs.filter((d) => !escalates(d, t));
     const mean = (xs) => (xs.length ? xs.reduce((s, d) => s + d.recall, 0) / xs.length : NaN);
     const worst = kept.length ? kept.reduce((a, b) => (b.recall < a.recall ? b : a)) : null;
     console.log(
@@ -129,9 +137,12 @@ async function main() {
     );
   }
 
-  console.log("\n=== Per document (sorted by gate value) ===");
-  for (const d of [...docs].sort((a, b) => a.gate - b.gate)) {
-    console.log(`  ${d.id}  ${d.layout.padEnd(16)} gate ${d.gate.toFixed(2)}   recall ${pct(d.recall).padStart(6)}   rows ${d.rows}   phantoms ${d.phantoms}`);
+  const T = ESCALATION_CONFIDENCE_THRESHOLD;
+  const key = (d) => (fracK === null ? d.gate : -fracBelow(d, T));
+  console.log(fracK === null ? "\n=== Per document (sorted by gate value) ===" : `\n=== Per document (sorted by share of rows below ${T}) ===`);
+  for (const d of [...docs].sort((a, b) => key(a) - key(b))) {
+    const g = fracK === null ? `gate ${d.gate.toFixed(2)}` : `below ${pct(fracBelow(d, T)).padStart(5)}`;
+    console.log(`  ${d.id}  ${d.layout.padEnd(16)} ${g}   recall ${pct(d.recall).padStart(6)}   rows ${d.rows}   phantoms ${d.phantoms}`);
   }
 }
 
