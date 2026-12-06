@@ -35,6 +35,10 @@ import { repairDatesByNeighbors } from "./dateRepair.js";
 // docs/ai-roadmap/EVALUATION.md for the sweep and what it can't tell us.
 export const ESCALATION_CONFIDENCE_THRESHOLD = 0.6;
 export const MIN_PARSER_ROWS = 5;
+// Escalate when more than this share of balance-checked rows fail to
+// reconcile. Only documents with a balance column are affected; see
+// `npm run eval:calibrate -- --dataset balance`.
+export const RECONCILIATION_MISMATCH_THRESHOLD = 0.02;
 const DEFAULT_MODEL_TIMEOUT_MS = Number(process.env.EXTRACTION_MODEL_TIMEOUT_MS) || 30_000;
 
 // Make key optional; fall back gracefully to the deterministic tier.
@@ -164,8 +168,12 @@ export function parseStatementText(text) {
       return false;
     }
     let signFromBalance = false;
+    let balanceCheck = "unknown";
     if (balanceTok) {
       const bal = normalizeAmount(balanceTok.raw, decimalStyle);
+      if (prevBalance != null && Number.isFinite(bal)) {
+        balanceCheck = Math.abs(Math.abs(bal - prevBalance) - Math.abs(amount)) < 0.005 ? "reconciled" : "mismatch";
+      }
       if (
         !hasExplicitSign(amountTok.raw) &&
         prevBalance != null &&
@@ -201,6 +209,7 @@ export function parseStatementText(text) {
       _amountRaw: amountTok.raw,
       _multiline: multiline,
       _signFromBalance: signFromBalance,
+      _balanceCheck: balanceCheck,
       _balanceColumn: Boolean(balanceTok),
     });
     lastRowLine = lineIndex;
@@ -273,7 +282,10 @@ export function parseStatementText(text) {
   // statement's chronological order (see dateRepair.js).
   const neighborRepairs = repairDatesByNeighbors(rows);
 
+  const reconciliation = { checked: 0, mismatched: 0 };
   for (const r of rows) {
+    if (r._balanceCheck !== "unknown") reconciliation.checked++;
+    if (r._balanceCheck === "mismatch") reconciliation.mismatched++;
     r.confidence = scoreParserSelf({
       dateRaw: r._dateRaw,
       dateEvidence: r._dateEvidence,
@@ -282,6 +294,7 @@ export function parseStatementText(text) {
       category: r.category,
       multiline: r._multiline,
       signFromBalance: r._signFromBalance,
+      balanceCheck: r._balanceCheck,
     });
     for (const k of Object.keys(r)) if (k.startsWith("_")) delete r[k];
   }
@@ -295,6 +308,7 @@ export function parseStatementText(text) {
       decimalStyle,
       period,
       balanceColumn,
+      reconciliation,
       neighborRepairs,
       skipped,
     },
@@ -457,6 +471,10 @@ export async function parseTransactionsFromText(
   const reasons = [];
   if (txs.length < MIN_PARSER_ROWS) reasons.push(`fewer than ${MIN_PARSER_ROWS} rows`);
   if (meanFinancial < ESCALATION_CONFIDENCE_THRESHOLD) reasons.push(`mean financial confidence ${meanFinancial.toFixed(2)} < ${ESCALATION_CONFIDENCE_THRESHOLD}`);
+  const { checked, mismatched } = meta.reconciliation;
+  if (checked && mismatched / checked > RECONCILIATION_MISMATCH_THRESHOLD) {
+    reasons.push(`${mismatched}/${checked} rows do not reconcile with the running balance (> ${RECONCILIATION_MISMATCH_THRESHOLD * 100}%)`);
+  }
   const info = {
     parserRows: txs.length,
     meanFinancialConfidence: Number(meanFinancial.toFixed(4)),

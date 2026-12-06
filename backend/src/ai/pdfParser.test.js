@@ -4,6 +4,51 @@ import { parseStatementText, parseTransactionsFromText, validateModelRows } from
 
 const fin = (rows) => rows.map(({ date, amount, description }) => ({ date, amount, description }));
 
+describe("running-balance reconciliation", () => {
+  const statement = (amountRow2) =>
+    [
+      "Opening balance  1,000.00",
+      "Date         Description                  Amount      Balance",
+      "01/02/2025   ACME CORP PAYROLL          2,500.00     3,500.00",
+      `01/03/2025   SAFEWAY GROCERY #1123     ${amountRow2}     3,435.85`,
+      "01/14/2025   CITY WATER BILL              -41.30     3,394.55",
+      "01/15/2025   LOCAL CAFE                   -12.00     3,382.55",
+      "01/16/2025   METRO TRANSIT                 -2.75     3,379.80",
+    ].join("\n");
+  const amountConf = (rows) => rows.map((r) => r.confidence.fields.amount.value);
+
+  test("clean statement: every row reconciles, nothing escalates on reconciliation", async () => {
+    const { rows, meta } = parseStatementText(statement("-64.15"));
+    assert.deepEqual(meta.reconciliation, { checked: 5, mismatched: 0 });
+    assert.ok(amountConf(rows).every((v) => v === 0.97));
+    let info;
+    await parseTransactionsFromText(statement("-64.15"), { onCascade: (i) => (info = i) });
+    assert.ok(!info.reasons.some((r) => r.includes("reconcile")));
+  });
+
+  test("one amount typo flags that row only, not the rows after it", () => {
+    const { rows, meta } = parseStatementText(statement("-69.15"));
+    assert.deepEqual(meta.reconciliation, { checked: 5, mismatched: 1 });
+    assert.deepEqual(amountConf(rows), [0.97, 0.3, 0.97, 0.97, 0.97]);
+    assert.match(rows[1].confidence.fields.amount.reasons.join(" "), /does not reconcile/);
+  });
+
+  test("mismatch rate above the threshold is an escalation reason", async () => {
+    let info;
+    await parseTransactionsFromText(statement("-69.15"), { onCascade: (i) => (info = i) });
+    assert.equal(info.wouldEscalate, true);
+    assert.ok(info.reasons.some((r) => r.includes("1/5 rows do not reconcile")));
+  });
+
+  test("no balance column: reconciliation is unknown, not a failure", () => {
+    const { rows, meta } = parseStatementText(
+      ["01/02/2025  ACME CORP PAYROLL  2500.00", "01/03/2025  SAFEWAY GROCERY  -64.15"].join("\n"),
+    );
+    assert.deepEqual(meta.reconciliation, { checked: 0, mismatched: 0 });
+    assert.deepEqual(amountConf(rows), [0.9, 0.9]);
+  });
+});
+
 describe("deterministic tier", () => {
   test("a running-balance column is never read as the amount", () => {
     const { rows, meta } = parseStatementText(

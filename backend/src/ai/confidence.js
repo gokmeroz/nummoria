@@ -87,7 +87,21 @@ export function scoreParserSelf(ctx) {
     const hasDecimal = /[.,]\d{2}\b/.test(ctx.amountRaw);
     const reasons = [hasDecimal ? "decimal marker present" : "integer-only amount, no decimal marker"];
     if (ctx.signFromBalance) reasons.push("sign taken from running-balance change");
-    fields.amount = entry(hasDecimal ? 0.9 : 0.6, CONFIDENCE_SOURCES.PARSER_SELF, reasons);
+    // Running-balance reconciliation (ctx.balanceCheck): the printed balance
+    // moved by exactly |amount| since the previous printed balance. It is
+    // checked against the previous *printed* balance, not a running total of
+    // our own amounts, so one bad amount mismatches one row, not every row
+    // after it. "unknown" (no balance column, or no previous balance) leaves
+    // the score alone: absence of evidence is not a failed check.
+    let value = hasDecimal ? 0.9 : 0.6;
+    if (ctx.balanceCheck === "reconciled") {
+      value = Math.max(value, 0.97);
+      reasons.push("amount reconciles with running balance");
+    } else if (ctx.balanceCheck === "mismatch") {
+      value = Math.min(value, 0.3);
+      reasons.push("amount does not reconcile with running balance");
+    }
+    fields.amount = entry(value, CONFIDENCE_SOURCES.PARSER_SELF, reasons);
   } else {
     fields.amount = entry(0.2, CONFIDENCE_SOURCES.PARSER_SELF, ["no amount match"]);
   }

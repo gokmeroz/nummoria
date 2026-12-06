@@ -7,6 +7,7 @@
 // npm run eval:calibrate -- --fields date,amount  -> gate = min over just these fields
 // npm run eval:calibrate -- --agg min              -> doc gate = worst row, not mean row
 // npm run eval:calibrate -- --agg frac:0.02        -> escalate when > 2% of rows are below t
+// npm run eval:calibrate -- --dataset balance      -> the running-balance set instead of golden
 //
 // Evidence for choosing the escalation gate, not a decision. Two tables:
 //
@@ -26,12 +27,15 @@
 
 import path from "path";
 import { fileURLToPath } from "url";
-import { parseStatementText, ESCALATION_CONFIDENCE_THRESHOLD } from "../ai/pdfParser.js";
+import { parseStatementText, ESCALATION_CONFIDENCE_THRESHOLD, RECONCILIATION_MISMATCH_THRESHOLD } from "../ai/pdfParser.js";
 import { FIELDS, matchRows, fieldsAgree } from "./scorecard.js";
 import { loadExtractionDataset } from "./dataset.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const GOLDEN_EXTRACTION_DIR = path.join(__dirname, "datasets", "golden", "extraction");
+const DATASET_DIRS = {
+  golden: path.join(__dirname, "datasets", "golden", "extraction"),
+  balance: path.join(__dirname, "datasets", "balance", "extraction"),
+};
 
 function parseArgs(argv) {
   const i = argv.indexOf("--fields");
@@ -48,7 +52,10 @@ function parseArgs(argv) {
   const k = argv.indexOf("--gate");
   const gate = k >= 0 ? argv[k + 1] : "financial";
   if (!["financial", "overall"].includes(gate)) throw new Error(`--gate: use financial or overall, got "${gate}"`);
-  return { fields, agg, gate, fracK };
+  const d = argv.indexOf("--dataset");
+  const dataset = d >= 0 ? argv[d + 1] : "golden";
+  if (!DATASET_DIRS[dataset]) throw new Error(`--dataset: use ${Object.keys(DATASET_DIRS).join(" or ")}, got "${dataset}"`);
+  return { fields, agg, gate, fracK, dataset };
 }
 
 // The per-row value the gate averages. Default = the shipped behaviour
@@ -61,8 +68,8 @@ function gateValue(tx, fields, gate) {
 const pct = (x) => (Number.isFinite(x) ? `${(x * 100).toFixed(1)}%` : "   —");
 
 async function main() {
-  const { fields, agg, gate, fracK } = parseArgs(process.argv.slice(2));
-  const cases = loadExtractionDataset(GOLDEN_EXTRACTION_DIR).fixtures.filter((c) => c.format === "pdf-text");
+  const { fields, agg, gate, fracK, dataset } = parseArgs(process.argv.slice(2));
+  const cases = loadExtractionDataset(DATASET_DIRS[dataset]).fixtures.filter((c) => c.format === "pdf-text");
 
   // field -> confidence value -> { n, correct }
   const reliability = Object.fromEntries(FIELDS.map((f) => [f, new Map()]));
@@ -70,7 +77,7 @@ async function main() {
   const docs = [];
 
   for (const c of cases) {
-    const extracted = parseStatementText(c.rawText).rows;
+    const { rows: extracted, meta } = parseStatementText(c.rawText);
     const { pairs, falsePositives } = matchRows(extracted, c.groundTruth);
 
     for (const { ex, gt } of pairs) {
@@ -101,10 +108,11 @@ async function main() {
       rows: extracted.length,
       recall: c.groundTruth.length ? rowsRight / c.groundTruth.length : 1,
       phantoms: falsePositives.length,
+      reconciliation: meta.reconciliation,
     });
   }
 
-  console.log(`Calibration over ${cases.length} golden pdf-text cases — row gate = ${fields ? `min(${fields.join(", ")})` : gate === "overall" ? "confidence.overall (old gate)" : "confidence.financial (shipped)"}; shipped threshold ${ESCALATION_CONFIDENCE_THRESHOLD}, doc gate = ${agg} over rows\n`);
+  console.log(`Calibration over ${cases.length} ${dataset} pdf-text cases — row gate = ${fields ? `min(${fields.join(", ")})` : gate === "overall" ? "confidence.overall (old gate)" : "confidence.financial (shipped)"}; shipped threshold ${ESCALATION_CONFIDENCE_THRESHOLD}, doc gate = ${agg} over rows\n`);
 
   console.log("=== 1. Reliability: does a field's confidence predict that field being correct? ===");
   console.log("field         conf     rows   actually correct   gap (correct − conf)");
@@ -144,6 +152,22 @@ async function main() {
     const g = fracK === null ? `gate ${d.gate.toFixed(2)}` : `below ${pct(fracBelow(d, T)).padStart(5)}`;
     console.log(`  ${d.id}  ${d.layout.padEnd(16)} ${g}   recall ${pct(d.recall).padStart(6)}   rows ${d.rows}   phantoms ${d.phantoms}`);
   }
+  printReconciliation(docs);
+}
+
+function printReconciliation(docs) {
+  const checked = docs.filter((d) => d.reconciliation.checked);
+  if (!checked.length) return;
+  console.log(`\n=== Running-balance reconciliation (gate: mismatch rate > ${RECONCILIATION_MISMATCH_THRESHOLD}) ===`);
+  for (const d of [...checked].sort((a, b) => b.reconciliation.mismatched / b.reconciliation.checked - a.reconciliation.mismatched / a.reconciliation.checked)) {
+    const { checked: n, mismatched: m } = d.reconciliation;
+    const esc = m / n > RECONCILIATION_MISMATCH_THRESHOLD;
+    console.log(`  ${d.id}  mismatched ${String(m).padStart(2)}/${n}  ${pct(m / n).padStart(6)}   recall ${pct(d.recall).padStart(6)}   ${esc ? "ESCALATE" : "keep"}`);
+  }
+  const esc = checked.filter((d) => d.reconciliation.mismatched / d.reconciliation.checked > RECONCILIATION_MISMATCH_THRESHOLD);
+  const kept = checked.filter((d) => !esc.includes(d));
+  const mean = (xs) => (xs.length ? xs.reduce((s, d) => s + d.recall, 0) / xs.length : NaN);
+  console.log(`  escalated ${esc.length}/${checked.length}: recall(escalated) ${pct(mean(esc))}, recall(kept) ${pct(mean(kept))}`);
 }
 
 main().catch((e) => {

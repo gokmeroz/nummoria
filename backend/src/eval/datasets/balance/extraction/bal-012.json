@@ -1,0 +1,584 @@
+{
+  "id": "bal-012",
+  "layout": "us-checking-balance",
+  "format": "pdf-text",
+  "rawText": "US checking statement with a running Balance column — Statement\nPeriod: 2025-01-01 to 2025-03-31\nOpening balance  888.34\nDate  Description  Amount  Balance\n01/01/2025   TRADER JOES #204   -51.35   836.99\n01/02/2025      5647.47   6484.46\n03/01/2025  SUNSET APARTMENTS RENT  -1647.38  4837.08\n01/05/2025  STARBUCKS #5521  -45.82  4791.26\n01/07/2025  WHOLE FOODS #1123  -38.30  4752.96\n01/07/2025  SHELL GAS STATION  -55.59  4697.37\n01/09/2025   LOCAL CAFE   -52.11   4645.26\n12/01/2025  CHIPOTLE MEXICAN GRILL  -27.82  4617.44\n01/13/2025  SHELL GAS STATION  -62.71  4554.73\n01/16/2025  CHIPOTLE MEXICAN GRILL  -57.51  4497.22\n01/16/2025  METRO TRANSIT  -6.95  4490.27\n01/17/2025  SHELL GAS STATION  -42.84  4447.43\n01/18/2025  SHELL GAS STATION  -68.04  4379.39\n01/19/2025  STARBUCKS #5521  -28.48  4350.91\n01/19/2025  UBER TRIP  -42.04  4308.87\n01/20/2025  METRO TRANSIT  -28.85  4280.02\n01/20/2025  SHELL GAS STATION  -52.43  4227.59\n01/21/2025  STARBUCKS #5521  -32.95  4194.64\n01/22/2025   TRADER JOES #204   -47.23   4147.41\n01/22/2025  SHELL GAS STATION  -11.97  4135.44\n01/23/2025  LOCAL CAFE  -30.56  4104.88\n01/24/2025  LOCAL CAFE  -33.57  4071.31\n01/24/2025  UBER TRIP  -9.40  4061.91\n01/25/2025  STARBUCKS #5521  -59.01  4002.90\n01/26/2025  METRO TRANSIT  -45.53  3957.37\n01/27/2025  CITY ELECTRIC BILL  -14.09  3943.28\n01/27/2025  STARBUCKS #5521  -57.04  3886.24\n01/27/2025   LOCAL CAFE   -56.60   3829.64\n01/27/2025  SHELL GAS STATION  -33.94  3796.50\n01/29/2025  CHIPOTLE MEXICAN GRILL  -16.87  3779.63\n01/29/2025    -54.07  3725.56\n01/29/2025  UBER TRIP  -31.21  3694.35\n01/31/2025   WHOLE FOODS #1123   -70.91   3623.44\n01/31/2025  CHIPOTLE MEXICAN GRILL  -47.71  3575.73\n01/02/2025  STARBUCKS #5521  -8.89  3566.84\n02/02/2025  DIRECT DEPOSIT SALARY  5647.47  9214.31\n02/03/2025  SUNSET APARTMENTS RENT  -1647.38  7566.93\n02/03/2025   CITY ELECTRIC BILL   -10.63   7556.30\n02/03/2025  WHOLE FOODS #1123  -53.36  7502.94\n03/02/2025  SHELL GAS STATION  -39.59  7463.44\n05/02/2025  SHELL GAS STATION  -14.30  7449.14\n07/02/2025  SHELL GAS STATION  -54.77  7394.37\n08/02/2025  WHOLE FOODS #1123  -84.60  7309.77\n02/09/2025  WHOLE FOODS #1123  -50.87  7258.90\n02/09/2025    -63.30  7195.60\n02/10/2025  TRADER JOES #204  -79.81  7115.79\n02/10/2025  LOCAL CAFE  -29.59  7086.20\n02/10/2025  LOCAL CAFE  -8.50  7077.70\n10/02/2025  UBER TRIP  -33.55  7044.55\n11/02/2025  SAFEWAY GROCERY  -93.09  6951.46\n02/12/2025  SHELL GAS STATION  -58.46  6893.00\n02/13/2025   TRADER JOES #204   -48.26   6844.74\n02/13/2025  METRO TRANSIT  -5.49  6839.25\n02/14/2025   WHOLE FOODS #1123   -66.05   6773.20\n02/19/2025  UBER TRIP  -28.45  6744.75\n02/20/2025  STARBUCKS #5521  -54.95  6689.80\n02/22/2025  STARBUCKS #5521  -28.55  6661.25\n02/22/2025  VANGUARD ETF BUY  -370.95  6290.30\n02/23/2025  SAFEWAY GROCERY  -85.38  6204.92\n02/25/2025  WHOLE FOODS #1123  -100.45  6104.47\n02/26/2025  SAFEWAY GROCERY  -105.10  5999.37\n02/03/2025  ACME CORP PAYROLL  5647.47  11646.84\n02/03/2025  VANGUARD ETF BUY  -306.59  11340.25\n03/03/2025  SUNSET APARTMENTS RENT  -1647.38  9692.87\n03/03/2025  TRADER JOES #204  -22.75  9670.12\n03/03/2025  TRADER JOES #204  -90.79  9579.33\n04/03/2025  STARBUCKS #5521  -54.01  9525.32\n03/05/2025  WHOLE FOODS #1123  -35.37  9489.95\n03/05/2025   STARBUCKS #5521   -44.89   9445.06\n06/03/2025  SAFEWAY GROCERY  -107.08  9337.98\n06/03/2025   UBER TRIP   -59.13   9278.85\n06/03/2025  VANGUARD ETF BUY  -287.76  8993.09\n07/03/2025  LOCAL CAFE  -54.52  8938.55\n07/03/2025   METRO TRANSIT   -17.38   8921.17\n03/08/2025  METRO TRANSIT  -27.38  8893.79\n03/09/2025  STARBUCKS #5521  -46.28  8847.51\n03/09/2025  LOCAL CAFE  -19.76  8827.75\n03/11/2025  WHOLE FOODS #1123  -113.97  8713.78\n03/12/2025  WHOLE FOODS #1123  -69.33  8644.45\n03/15/2025    -50.06  8594.39\n03/16/2025   STARBUCKS #5521   -49.62   8544.77\n03/17/2025  SHELL GAS STATION  -56.05  8488.72\n03/18/2025  WHOLE FOODS #1123  -70.57  8418.15\n03/18/2025  TRADER JOES #204  -90.37  8327.78\n03/18/2025  METRO TRANSIT  -43.99  8283.79\n03/18/2025  UBER TRIP  -58.39  8225.40\n03/20/2025   UBER TRIP   -20.78   8205.22\n03/21/2025  ROBINHOOD BTC BUY  -332.40  7872.82\n03/22/2025  SHELL GAS STATION  -34.01  7838.81\n03/24/2025  CITY ELECTRIC BILL  -12.05  7826.76\n03/24/2025   CHIPOTLE MEXICAN GRILL   -55.28   7771.48\n03/24/2025  ROBINHOOD BTC BUY  -244.87  7526.61\n03/25/2025  ROBINHOOD BTC BUY  -178.92  7347.69\n03/28/2025  TRADER JOES #204  -32.17  7315.52\n03/28/2025    -31.22  7284.30\n03/31/2025  SAFEWAY GROCERY  -105.70  7178.60",
+  "groundTruth": [
+    {
+      "date": "2025-01-01",
+      "amount": -51.35,
+      "description": "TRADER JOES #204",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-01-02",
+      "amount": 5647.47,
+      "description": "DIRECT DEPOSIT SALARY",
+      "category": "Salary"
+    },
+    {
+      "date": "2025-01-03",
+      "amount": -1647.38,
+      "description": "SUNSET APARTMENTS RENT",
+      "category": "Rent"
+    },
+    {
+      "date": "2025-01-05",
+      "amount": -45.82,
+      "description": "STARBUCKS #5521",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-01-07",
+      "amount": -38.3,
+      "description": "WHOLE FOODS #1123",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-01-07",
+      "amount": -55.59,
+      "description": "SHELL GAS STATION",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-01-09",
+      "amount": -52.11,
+      "description": "LOCAL CAFE",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-01-12",
+      "amount": -27.82,
+      "description": "CHIPOTLE MEXICAN GRILL",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-01-13",
+      "amount": -62.71,
+      "description": "SHELL GAS STATION",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-01-16",
+      "amount": -57.51,
+      "description": "CHIPOTLE MEXICAN GRILL",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-01-16",
+      "amount": -6.95,
+      "description": "METRO TRANSIT",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-01-17",
+      "amount": -42.84,
+      "description": "SHELL GAS STATION",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-01-18",
+      "amount": -68.04,
+      "description": "SHELL GAS STATION",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-01-19",
+      "amount": -28.48,
+      "description": "STARBUCKS #5521",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-01-19",
+      "amount": -42.04,
+      "description": "UBER TRIP",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-01-20",
+      "amount": -28.85,
+      "description": "METRO TRANSIT",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-01-20",
+      "amount": -52.43,
+      "description": "SHELL GAS STATION",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-01-21",
+      "amount": -32.95,
+      "description": "STARBUCKS #5521",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-01-22",
+      "amount": -47.23,
+      "description": "TRADER JOES #204",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-01-22",
+      "amount": -11.97,
+      "description": "SHELL GAS STATION",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-01-23",
+      "amount": -30.56,
+      "description": "LOCAL CAFE",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-01-24",
+      "amount": -33.57,
+      "description": "LOCAL CAFE",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-01-24",
+      "amount": -9.4,
+      "description": "UBER TRIP",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-01-25",
+      "amount": -59.01,
+      "description": "STARBUCKS #5521",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-01-26",
+      "amount": -45.53,
+      "description": "METRO TRANSIT",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-01-27",
+      "amount": -14.09,
+      "description": "CITY ELECTRIC BILL",
+      "category": "Utilities"
+    },
+    {
+      "date": "2025-01-27",
+      "amount": -57.04,
+      "description": "STARBUCKS #5521",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-01-27",
+      "amount": -56.6,
+      "description": "LOCAL CAFE",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-01-27",
+      "amount": -33.14,
+      "description": "SHELL GAS STATION",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-01-29",
+      "amount": -16.87,
+      "description": "CHIPOTLE MEXICAN GRILL",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-01-29",
+      "amount": -54.07,
+      "description": "STARBUCKS #5521",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-01-29",
+      "amount": -31.21,
+      "description": "UBER TRIP",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-01-31",
+      "amount": -70.91,
+      "description": "WHOLE FOODS #1123",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-01-31",
+      "amount": -47.71,
+      "description": "CHIPOTLE MEXICAN GRILL",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-02-01",
+      "amount": -8.89,
+      "description": "STARBUCKS #5521",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-02-02",
+      "amount": 5647.47,
+      "description": "DIRECT DEPOSIT SALARY",
+      "category": "Salary"
+    },
+    {
+      "date": "2025-02-03",
+      "amount": -1647.38,
+      "description": "SUNSET APARTMENTS RENT",
+      "category": "Rent"
+    },
+    {
+      "date": "2025-02-03",
+      "amount": -10.63,
+      "description": "CITY ELECTRIC BILL",
+      "category": "Utilities"
+    },
+    {
+      "date": "2025-02-03",
+      "amount": -53.36,
+      "description": "WHOLE FOODS #1123",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-02-03",
+      "amount": -39.5,
+      "description": "SHELL GAS STATION",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-02-05",
+      "amount": -14.3,
+      "description": "SHELL GAS STATION",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-02-07",
+      "amount": -54.77,
+      "description": "SHELL GAS STATION",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-02-08",
+      "amount": -84.6,
+      "description": "WHOLE FOODS #1123",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-02-09",
+      "amount": -50.87,
+      "description": "WHOLE FOODS #1123",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-02-09",
+      "amount": -63.3,
+      "description": "METRO TRANSIT",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-02-10",
+      "amount": -79.81,
+      "description": "TRADER JOES #204",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-02-10",
+      "amount": -29.59,
+      "description": "LOCAL CAFE",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-02-10",
+      "amount": -8.5,
+      "description": "LOCAL CAFE",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-02-10",
+      "amount": -33.15,
+      "description": "UBER TRIP",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-02-11",
+      "amount": -93.09,
+      "description": "SAFEWAY GROCERY",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-02-12",
+      "amount": -58.46,
+      "description": "SHELL GAS STATION",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-02-13",
+      "amount": -48.26,
+      "description": "TRADER JOES #204",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-02-13",
+      "amount": -5.49,
+      "description": "METRO TRANSIT",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-02-14",
+      "amount": -66.05,
+      "description": "WHOLE FOODS #1123",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-02-19",
+      "amount": -28.45,
+      "description": "UBER TRIP",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-02-20",
+      "amount": -54.95,
+      "description": "STARBUCKS #5521",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-02-22",
+      "amount": -28.55,
+      "description": "STARBUCKS #5521",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-02-22",
+      "amount": -370.95,
+      "description": "VANGUARD ETF BUY",
+      "category": "Investments"
+    },
+    {
+      "date": "2025-02-23",
+      "amount": -85.38,
+      "description": "SAFEWAY GROCERY",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-02-25",
+      "amount": -100.45,
+      "description": "WHOLE FOODS #1123",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-02-26",
+      "amount": -105.1,
+      "description": "SAFEWAY GROCERY",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-03-02",
+      "amount": 5647.47,
+      "description": "ACME CORP PAYROLL",
+      "category": "Salary"
+    },
+    {
+      "date": "2025-03-02",
+      "amount": -306.59,
+      "description": "VANGUARD ETF BUY",
+      "category": "Investments"
+    },
+    {
+      "date": "2025-03-03",
+      "amount": -1647.38,
+      "description": "SUNSET APARTMENTS RENT",
+      "category": "Rent"
+    },
+    {
+      "date": "2025-03-03",
+      "amount": -22.75,
+      "description": "TRADER JOES #204",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-03-03",
+      "amount": -90.79,
+      "description": "TRADER JOES #204",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-03-04",
+      "amount": -54.01,
+      "description": "STARBUCKS #5521",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-03-05",
+      "amount": -35.37,
+      "description": "WHOLE FOODS #1123",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-03-05",
+      "amount": -44.89,
+      "description": "STARBUCKS #5521",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-03-06",
+      "amount": -107.08,
+      "description": "SAFEWAY GROCERY",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-03-06",
+      "amount": -59.13,
+      "description": "UBER TRIP",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-03-06",
+      "amount": -285.76,
+      "description": "VANGUARD ETF BUY",
+      "category": "Investments"
+    },
+    {
+      "date": "2025-03-07",
+      "amount": -54.54,
+      "description": "LOCAL CAFE",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-03-07",
+      "amount": -17.38,
+      "description": "METRO TRANSIT",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-03-08",
+      "amount": -27.38,
+      "description": "METRO TRANSIT",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-03-09",
+      "amount": -46.28,
+      "description": "STARBUCKS #5521",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-03-09",
+      "amount": -19.76,
+      "description": "LOCAL CAFE",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-03-11",
+      "amount": -113.97,
+      "description": "WHOLE FOODS #1123",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-03-12",
+      "amount": -69.33,
+      "description": "WHOLE FOODS #1123",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-03-15",
+      "amount": -50.06,
+      "description": "STARBUCKS #5521",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-03-16",
+      "amount": -49.62,
+      "description": "STARBUCKS #5521",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-03-17",
+      "amount": -56.05,
+      "description": "SHELL GAS STATION",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-03-18",
+      "amount": -70.57,
+      "description": "WHOLE FOODS #1123",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-03-18",
+      "amount": -90.37,
+      "description": "TRADER JOES #204",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-03-18",
+      "amount": -43.99,
+      "description": "METRO TRANSIT",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-03-18",
+      "amount": -58.39,
+      "description": "UBER TRIP",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-03-20",
+      "amount": -20.18,
+      "description": "UBER TRIP",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-03-21",
+      "amount": -332.4,
+      "description": "ROBINHOOD BTC BUY",
+      "category": "Investments"
+    },
+    {
+      "date": "2025-03-22",
+      "amount": -34.01,
+      "description": "SHELL GAS STATION",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-03-24",
+      "amount": -12.05,
+      "description": "CITY ELECTRIC BILL",
+      "category": "Utilities"
+    },
+    {
+      "date": "2025-03-24",
+      "amount": -55.28,
+      "description": "CHIPOTLE MEXICAN GRILL",
+      "category": "Dining"
+    },
+    {
+      "date": "2025-03-24",
+      "amount": -244.87,
+      "description": "ROBINHOOD BTC BUY",
+      "category": "Investments"
+    },
+    {
+      "date": "2025-03-25",
+      "amount": -178.92,
+      "description": "ROBINHOOD BTC BUY",
+      "category": "Investments"
+    },
+    {
+      "date": "2025-03-28",
+      "amount": -32.17,
+      "description": "TRADER JOES #204",
+      "category": "Groceries"
+    },
+    {
+      "date": "2025-03-28",
+      "amount": -31.22,
+      "description": "METRO TRANSIT",
+      "category": "Transport"
+    },
+    {
+      "date": "2025-03-31",
+      "amount": -105.7,
+      "description": "SAFEWAY GROCERY",
+      "category": "Groceries"
+    }
+  ]
+}

@@ -106,6 +106,38 @@ export function renderPdfText(enriched, layout, rng) {
   return lines.join("\n");
 }
 
+// Statement with a running Balance column. The balance is computed from the
+// *true* amounts and printed without OCR noise, while the amount column gets
+// the layout's usual noise — so an amount typo shows up as a row whose amount
+// does not reconcile with the balance change. That is the signal the
+// reconciliation gate is meant to detect. (Real OCR can garble the balance
+// too; that case is not modelled here.)
+export function renderPdfTextWithBalance(enriched, layout, rng, openingBalance) {
+  const money = (v) => {
+    const [w, f] = Math.abs(v).toFixed(2).split(".");
+    return (v < 0 ? "-" : "") + (layout.decimalStyle === "comma" ? `${w},${f}` : `${w}.${f}`);
+  };
+  const lines = [
+    `${layout.description.split(" — ")[0]} — Statement`,
+    `Period: ${enriched[0]?.date ?? ""} to ${enriched[enriched.length - 1]?.date ?? ""}`,
+    `Opening balance  ${money(openingBalance)}`,
+    "Date  Description  Amount  Balance",
+  ];
+
+  let balance = openingBalance;
+  for (const tx of enriched) {
+    balance = Math.round((balance + tx.amount) * 100) / 100;
+    const date = formatDate(tx.date, layout, rng);
+    const amount = formatAmount(tx.amount, layout, rng);
+    const desc = chance(rng, layout.noise.missingDescriptionProb) ? "" : tx.description;
+    const gap = chance(rng, layout.noise.extraWhitespaceProb) ? "   " : "  ";
+    // No multi-line rows here: a balance on its own line would need the
+    // parser's multi-line path to carry it, which is a separate question.
+    lines.push(`${date}${gap}${desc}${gap}${amount}${gap}${money(balance)}`);
+  }
+  return lines.join("\n");
+}
+
 export function toGroundTruth(enriched) {
   return enriched.map((t) => ({
     date: t.date,
