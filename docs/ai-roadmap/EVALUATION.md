@@ -211,6 +211,23 @@ remaining errors are invisible to the parser and to any model. So
 `EXTRACTION_ESCALATION` stays **off** by default; there is no evidence yet
 that escalating improves anything.
 
+**Other document aggregations** (`npm run eval:calibrate -- --agg …`). The
+row scores do flag the rows the parser can see are wrong (empty
+descriptions and phantom rows score 0.35), so we also tried other ways of
+turning row scores into a document gate. None of them works on this set:
+
+| `--agg` | document gate | result at t = 0.6 |
+|---|---|---|
+| `avg` (shipped) | mean row value | gates bunch in 0.73–0.78; 0/24 escalate, and no t separates good from bad |
+| `min` | worst row | every document has a 0.35 row; 24/24 escalate for any t ≥ 0.40 |
+| `frac:0.02` | > 2% of rows below t | 23/24 escalate; the one kept is case-002, the **worst** document (88.2% recall) |
+
+`frac` ranks documents backwards. case-002 has the fewest low-confidence
+rows (1.1%) because its errors are amount typos and day/month swaps that
+still parse cleanly and score 0.90. Changing the aggregation can't fix
+that. A useful gate needs a signal those errors actually change, such as
+amounts reconciling with the running balance or statement totals.
+
 **What is verified about the model tier** (mocked providers,
 `ai/pdfParser.test.js`): a confident parse makes no call; offline, no
 provider, and denied budget are distinct reported outcomes (`skipped:*`),
